@@ -1,12 +1,18 @@
 public class Arrays {
     private int[] arr;
     private int size;
+    private int size2;
     private int capacity;
+    private int capacity2;
+    private int[] arr2;
 
-    public  Arrays(int capacity){
+    public  Arrays(int capacity,int capacity2){
         this.capacity = capacity;
+        this.capacity2 = capacity2;
         arr = new int[capacity];
+        arr2 = new int[capacity2];
         size = 0;
+        size2=0;
     }
 
     public void insertArray(int index,int element){
@@ -27,27 +33,56 @@ public class Arrays {
 
     }
 
+    public void insertArray2(int index, int element){
+
+        if(index < 0 || index > size2){
+            System.out.println("Invalid Index");
+            return;
+        }
+
+        if(size2 >= capacity2){
+       resize();
+        }
+
+        for(int i = size2; i > index; i--){
+            arr2[i] = arr2[i-1];
+        }
+
+        arr2[index] = element;
+        size2++;
+    }
+
     public void displayArray(){
         if(size==0){
             System.out.println("Array is Empty");
             return;
         }
         for(int i = 0;i<size;i++){
-            System.out.println(arr[i]+" ");
+            System.out.print(arr[i]+" ");
         }
         System.out.println();
 
     }
 
-void resize(){
-        capacity = 2 * capacity;
-        int[] newArr = new int[capacity];
-        for(int i = 0;i<size;i++){
-            newArr[i]= arr[i];
-        }
-        arr = newArr;
-}
+    void resize(){
 
+        capacity = 2 * capacity;
+        capacity2 = 2 * capacity2;
+
+        int[] newArr = new int[capacity];
+        int[] newArr2 = new int[capacity2];
+
+        for(int i = 0; i < size; i++){
+            newArr[i] = arr[i];
+        }
+
+        for(int i = 0; i < size2; i++){
+            newArr2[i] = arr2[i];
+        }
+
+        arr = newArr;
+        arr2 = newArr2;
+    }
 public void getCapacity(){
         System.out.println("Capacity :"+capacity);
 }
@@ -260,8 +295,108 @@ public void rotateAnArrayRightbyK(int k){
 }
 
 
+public void displayArray2(){
+        if(size==0){
+            System.out.println("Array2 is Empty");
+            return;
+        }
+        for(int i = 0;i<size2;i++){
+            System.out.print(arr2[i]+" ");
+        }
+        System.out.println();
+
+    }
+
+public void mergeTwoArrayAndSort(){
+    int[] mergedArray = new int[size+size2];
+    int k = 0;
+
+    for(int i = 0;i<size;i++){
+        mergedArray[k++] = arr[i];
+    }
+    for(int j = 0;j<size2;j++){
+        mergedArray[k++] = arr2[j];
+
+    }
+//sorting the merged array
+    for(int i = 0;i<size+size2;i++){
+        for(int j = i+1;j<size+size2;j++){
+            if(mergedArray[i]>mergedArray[j]){
+                int  temp = mergedArray[i];
+                mergedArray[i] = mergedArray[j];
+                mergedArray[j]=temp;
+
+            }
+        }
+        System.out.print(mergedArray[i]+" ");
+    }
+    }
+
+public void removeDuplicatesFromSortedArray(){
+//        Sorting Array 2 using Two pointers
+    System.out.println("sorted Array :");
+    if (size2 == 0) {
+        System.out.println("Array is empty");
+        return;
+    }
+    for(int i = 0;i<size2;i++){
+        for(int j = i+1;j<size2;j++){
+            if(arr2[i]>arr2[j]){
+                int temp = arr2[i];
+                arr2[i] = arr2[j];
+                arr2[j] = temp;
+            }
+        }
+        System.out.print(arr2[i]+" ");
+
+    }
+    System.out.println();
+    System.out.println("Duplicate Removed Array");
+
+int i = 0;
+       for(int j = i+1;j<size2;j++){
+           if(arr2[i]!=arr2[j]){
+               i++;
+               arr2[i] = arr2[j];
+
+           }
+       }
+    size2=i+1;
+
+    for(i = 0;i<size2;i++){
+    System.out.print(arr2[i]+" ");
+    }
+
+}
+
+public void array2capacity(){
+System.out.println(capacity2);
+}
+
+public void twoSuminSortedArray(int target){
+for(int i = 0;i<size2;i++){
+   for(int j = i+1;j<size2;j++){
+       if(arr2[i]+arr2[j]==target){
+           System.out.print(i+" "+j);
+           return;
+       }
+   }
+}
+    System.out.print("Two sum Not Found!");
+    return;
+
+
+}
+
+public void  maximumSumOfSubarrayOfSizeK(int k){
+
+
+}
+
+
+
     public static void main(String[] args){
-    Arrays arrays = new Arrays(3);
+    Arrays arrays = new Arrays(3,5);
 
     arrays.insertArray(0,10);
     arrays.insertArray(1,0);
@@ -270,6 +405,8 @@ public void rotateAnArrayRightbyK(int k){
     arrays.insertArray(4,0);
     arrays.insertArray(5,90);
     arrays.insertArray(6,85);
+    arrays.insertArray(6,40);
+
 
 
     arrays.displayArray();
@@ -297,7 +434,35 @@ public void rotateAnArrayRightbyK(int k){
     System.out.println();
     System.out.println("Rotate an Array Right by K");
     arrays.rotateAnArrayRightbyK(3);
-
-
+    System.out.println();
+    arrays.insertArray2(0,10);
+    arrays.insertArray2(1,40);
+    arrays.insertArray2(2,5);
+    arrays.insertArray2(3,4);
+    arrays.insertArray2(4,38);
+    arrays.insertArray2(5,10);
+    arrays.insertArray2(6,5);
+    arrays.insertArray2(7,38);
+    arrays.insertArray2(8,40);
+    arrays.insertArray2(1,10);
+    System.out.print("Array 1 : ");
+    arrays.displayArray();
+    System.out.print("Array 2 : ");
+    arrays.displayArray2();
+    System.out.println("Merge Two Sorted Array");
+    arrays.mergeTwoArrayAndSort();
+    System.out.println();
+    System.out.println("Remove Duplicate from Sorted Array");
+    arrays.removeDuplicatesFromSortedArray();
+    System.out.println();
+    System.out.println("Array 2 Capacity");
+    arrays.array2capacity();
+    System.out.println("Two Sum in Sorted Array:");
+    arrays.twoSuminSortedArray(78);
+    System.out.println();
+    System.out.print("Array 2 : ");
+    arrays.displayArray2();
+    System.out.print("Maximum Sum Of Subarray Of Size K : ");
+    arrays.maximumSumOfSubarrayOfSizeK(3);
     }
 }
