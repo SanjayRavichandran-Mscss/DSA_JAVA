@@ -413,23 +413,106 @@ public void maximumSumOfSubarrayOfSizeKSlidingWindow(int k){
     for(int i = 0;i<k;i++){
         sum +=arr2[i];
     }
-
+max = sum;
 //    Slide the  Window
     for(int i = k;i<size2;i++){
         sum = sum - arr2[i-k]+arr2[i];
+        if(max<sum){
+            max = sum;
+        }
     }
-    if(max<sum){
-        max = sum;
-    }
+
     System.out.print(max);
 //    System.out.print(Math.max(max,sum));
 }
 
+public void minimumSumofSubarrayofSizeKSlidingWindow(int k) {
+        int min = Integer.MAX_VALUE;
+        int sum = 0;
 
-public void productOfArrayExceptSelf(){
+//        Finding First Window sum
+    for(int i = 0;i<k;i++){
+        sum +=arr2[i];
+    }
+    min = sum;
+
+//    Sliding the Window and find the Sum for Current Window
+    for(int i = k;i<size2;i++){
+        sum = sum - arr2[i-k] + arr2[i];
+        if(sum<min){
+            min = sum;
+        }
+    }
+
+
+
+    System.out.print(min);
 
 }
 
+public void averageofEverySubarrayofSizeK(int k){
+    int average =0;
+    int sum = 0;
+
+//    First Window Average Finding
+    for(int i = 0;i < k ; i++){
+            sum +=arr2[i];
+            average = sum/k;
+    }
+
+    System.out.print(average+" ");
+
+//    Sliding Window to Next SubArray
+//    Next Window Average Finding and Slide the Window
+    for(int i = k ; i<size2 ; i++){
+        sum = sum - arr2[i-k] + arr2[i];
+        average = sum/k;
+        System.out.print(average+" ");
+
+    }
+
+
+
+}
+
+    public void firstNegativeNumberinEveryWindowofSizeK(int k) {
+
+        int[] array = {1, -3, -4, 20, -9, 33, 10, 22, -56};
+
+        System.out.print("Array With Negative Value: ");
+        for (int i = 0; i < array.length; i++) {
+            System.out.print(array[i] + " ");
+        }
+
+        System.out.println();
+        System.out.print("First Negative Numbers From Every Window: ");
+
+        int firstNegative;
+
+        // First Window
+        for (int i = 0; i < k; i++) {
+            if (array[i] < 0) {
+                System.out.print(array[i] + " ");
+                break;
+            }
+        }
+
+        // Remaining Windows
+        for (int i = 1; i <= array.length - k; i++) {
+
+            firstNegative = 0;
+
+            for (int j = i; j < i + k; j++) {
+
+                if (array[j] < 0) {
+                    firstNegative = array[j];
+                    break;
+                }
+            }
+
+            System.out.print(firstNegative == 0 ? "No Negative " : firstNegative + " ");
+        }
+    }
 
     public static void main(String[] args){
     Arrays arrays = new Arrays(3,5);
@@ -503,5 +586,15 @@ public void productOfArrayExceptSelf(){
     System.out.println();
     System.out.print("Maximum Sum Of Subarray Of Size K (Sliding Window Method-Optimized): ");
     arrays.maximumSumOfSubarrayOfSizeKSlidingWindow(3);
+
+        System.out.println();
+        System.out.print("Minimum Sum Of Subarray Of Size K (Sliding Window Method-Optimized): ");
+        arrays.minimumSumofSubarrayofSizeKSlidingWindow(3);
+        System.out.println();
+        System.out.print("Average Of Every Subarray Of Size K (Sliding Window Method-Optimized): ");
+        arrays.averageofEverySubarrayofSizeK(3);
+        System.out.println();
+        System.out.print("First Negative Number in Every Subarray Of Size K (Sliding Window Method-Optimized)");
+        arrays.firstNegativeNumberinEveryWindowofSizeK(3);
     }
 }
