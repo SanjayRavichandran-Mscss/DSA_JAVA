@@ -388,11 +388,47 @@ for(int i = 0;i<size2;i++){
 
 }
 
-public void  maximumSumOfSubarrayOfSizeK(int k){
+public void  maximumSumOfSubarrayOfSizeKBruteForce(int k){
+        int sum = 0;
+        int max = Integer.MIN_VALUE;
+for(int i = 0;i<=size2-k;i++){
+    sum = 0;
+    for(int j = i;j<i+k;j++){
+        sum += arr2[j];
+    }
+    if(sum>max){
+        max = sum;
+    }
 
+}
+    System.out.print(max);
 
 }
 
+public void maximumSumOfSubarrayOfSizeKSlidingWindow(int k){
+        int sum = 0;
+        int max = Integer.MIN_VALUE;
+
+//        calculate sum for first window
+    for(int i = 0;i<k;i++){
+        sum +=arr2[i];
+    }
+
+//    Slide the  Window
+    for(int i = k;i<size2;i++){
+        sum = sum - arr2[i-k]+arr2[i];
+    }
+    if(max<sum){
+        max = sum;
+    }
+    System.out.print(max);
+//    System.out.print(Math.max(max,sum));
+}
+
+
+public void productOfArrayExceptSelf(){
+
+}
 
 
     public static void main(String[] args){
@@ -462,7 +498,10 @@ public void  maximumSumOfSubarrayOfSizeK(int k){
     System.out.println();
     System.out.print("Array 2 : ");
     arrays.displayArray2();
-    System.out.print("Maximum Sum Of Subarray Of Size K : ");
-    arrays.maximumSumOfSubarrayOfSizeK(3);
+    System.out.print("Maximum Sum Of Subarray Of Size K (Brute Force Method): ");
+    arrays.maximumSumOfSubarrayOfSizeKBruteForce(3);
+    System.out.println();
+    System.out.print("Maximum Sum Of Subarray Of Size K (Sliding Window Method-Optimized): ");
+    arrays.maximumSumOfSubarrayOfSizeKSlidingWindow(3);
     }
 }
