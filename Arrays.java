@@ -1,3 +1,5 @@
+import java.sql.SQLOutput;
+
 public class Arrays {
     private int[] arr;
     private int size;
@@ -475,7 +477,7 @@ public void averageofEverySubarrayofSizeK(int k){
 
 }
 
-    public void firstNegativeNumberinEveryWindowofSizeK(int k) {
+public void firstNegativeNumberinEveryWindowofSizeK(int k) {
 
         int[] array = {1, -3, -4, 20, -9, 33, 10, 22, -56};
 
@@ -513,6 +515,85 @@ public void averageofEverySubarrayofSizeK(int k){
             System.out.print(firstNegative == 0 ? "No Negative " : firstNegative + " ");
         }
     }
+
+public void rangeSumQueriesUsingPrefixSums() {
+
+        int[] array = {2, 4, 6, 8, 10};
+        int[] prefix = new int[array.length];
+
+        // Prefix Sum Construction
+        prefix[0] = array[0];
+
+        for(int i = 1; i < array.length; i++) {
+            prefix[i] = prefix[i-1] + array[i];
+        }
+
+        // Multiple Queries
+        int[][] queries = {
+                {0, 2},
+                {1, 3},
+                {2, 4}
+        };
+
+        // Process Queries
+        for(int i = 0; i < queries.length; i++) {
+
+            int l = queries[i][0];
+            int r = queries[i][1];
+
+            int sum;
+
+            if(l == 0) {
+                sum = prefix[r];
+            } else {
+                sum = prefix[r] - prefix[l-1];
+            }
+
+            System.out.println("Query " + (i+1) + ": " + sum);
+        }
+    }
+
+public void maximumSubarraySumKadanesAlgorithm(){
+        int[] array = {-2 ,1 ,-3, 4 ,-1, 2, 1 ,-5, 4,};
+        int currentSum = 0;
+        int maxSum = Integer.MIN_VALUE;
+        for(int i = 0;i<array.length;i++){
+            currentSum +=array[i];
+            if(currentSum>maxSum){
+              maxSum = currentSum;
+            }
+
+            if(currentSum<0){
+                currentSum=0;
+            }
+        }
+        System.out.println(maxSum);
+    }
+
+public void productofArrayExceptSelf(){
+        int[] array = {1, 2 ,3 ,4};
+        int pre = 1;
+        int post = 1;
+        int[] result = new int[array.length];
+        for(int i = 0 ; i<array.length; i++){
+            result[i] = 1;
+        }
+        for(int i = 0 ;i<array.length;i++){
+            result[i] *= pre;
+            pre *=array[i];
+        }
+        for(int i = array.length-1;i>=0;i--){
+            result[i] *= post;
+            post *=array[i];
+        }
+        for(int i = 0 ; i < array.length;i++){
+        System.out.print(result[i]+" ");
+            }
+    }
+
+
+
+
 
     public static void main(String[] args){
     Arrays arrays = new Arrays(3,5);
@@ -596,5 +677,14 @@ public void averageofEverySubarrayofSizeK(int k){
         System.out.println();
         System.out.print("First Negative Number in Every Subarray Of Size K (Sliding Window Method-Optimized)");
         arrays.firstNegativeNumberinEveryWindowofSizeK(3);
+        System.out.println();
+        System.out.println(" Range Sum Queries Using Prefix Sums");
+        arrays.rangeSumQueriesUsingPrefixSums();
+        System.out.println();
+        System.out.println("Maximum Subarray Sum Kadanes Algorithm");
+        arrays.maximumSubarraySumKadanesAlgorithm();
+        System.out.println();
+        System.out.println("Product of Array Except Self");
+        arrays.productofArrayExceptSelf();
     }
 }
