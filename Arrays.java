@@ -1,4 +1,3 @@
-import java.sql.SQLOutput;
 
 public class Arrays {
     private int[] arr;
@@ -592,9 +591,204 @@ public void productofArrayExceptSelf(){
     }
 
 
+public void maximumAverageSubarrayUsingSlidingWindow(int k){
+
+        int[] array = {1,12,-5,-6,50,3};
+        double maxAverage = Integer.MIN_VALUE;
+        double currentAverage = 0;
+        int sum =0;
+        for(int i = 0;i<k;i++){
+            sum+=array[i];
+        }
+
+        for(int i = k;i<array.length;i++){
+            currentAverage = (double) sum/k;
+            if(currentAverage>maxAverage){
+                maxAverage = currentAverage;
+            }
+            sum = sum - array[i-k] + array[i];
+        }
+
+    System.out.println(maxAverage);
+
+}
+
+public void maximumSumofSubarrayofLengthatLeast1_KadanesAlgorithm(){
+int[] array = {2, -1, 3, -4, 5};
+int currentSum = 0;
+int maxSum = Integer.MIN_VALUE;
+for(int i = 0 ; i < array.length;i++){
+    currentSum +=array[i];
+    if(currentSum>maxSum){
+        maxSum = currentSum;
+    }
+    if(currentSum<0){
+        currentSum = 0;
+    }
+
+}
+System.out.print(maxSum);
+    }
+
+public void findtheEquilibriumIndexPrefixSum(){
+
+        int[] array = {1, 3, 5, 2, 2};
+
+        int[] prefix = new int[array.length];
+
+        prefix[0] = array[0];
+
+        // Construct Prefix Sum
+        for(int i = 1; i < array.length; i++){
+            prefix[i] = prefix[i-1] + array[i];
+        }
+
+        int totalSum = prefix[array.length-1];
+
+        // Find Equilibrium Index
+        for(int i = 0; i < array.length; i++){
+
+            int sumLeft = 0;
+            int sumRight = 0;
+
+            if(i > 0){
+                sumLeft = prefix[i-1];
+            }
+
+            sumRight = totalSum - prefix[i];
+
+            if(sumLeft == sumRight){
+                System.out.println("Equilibrium Index: " + i);
+                System.out.println("Left Sum: " + sumLeft);
+                System.out.println("Right Sum: " + sumRight);
+                return;
+            }
+        }
+
+        System.out.println("Equilibrium Index Not Found");
+    }
+
+public void findtheFirstOccurrenceofTargetUsingBinarySearch(int target){
+
+        int[] array = {2, 4, 4, 4, 6, 8, 10};
+
+        int low = 0;
+        int high = array.length - 1;
+
+        int result = -1;
+
+        while(low <= high){
+
+            int mid = low + (high-low)/2;
+
+            if(array[mid] == target){
+
+                result = mid;
+                high = mid - 1;
+
+            }
+            else if(array[mid] < target){
+
+                low = mid + 1;
+
+            }
+            else{
+
+                high = mid - 1;
+
+            }
+        }
+
+        System.out.println("First Occurrence: " + result);
+    }
+
+public void productofArrayExceptSelfTry(){
+        int[] nums = {2,3,1,4,5};
+        int[] result = new int[nums.length];
+        int pre = 1;
+        int post = 1;
+        for(int i = 0 ; i < nums.length;i++){
+            result[i] = 1;
+        }
+
+        for(int i = 0 ; i <nums.length;i++){
+            result[i] *= pre;
+            pre*=nums[i];
+//            System.out.println(result[i]+" ");
+        }
+        for(int i = nums.length-1;i>=0;i--){
+            result[i] *=post;
+            post*=nums[i];
+        }
+
+for(int i = 0 ;i<nums.length;i++){
+    System.out.print(result[i]+" ");
+}
+}
 
 
+    public void threeSum() {
 
+        int[] nums = {-1, 0, 1, 2, -1, -4};
+
+        // Step 1: Sort the array using Bubble Sort
+        for (int i = 0; i < nums.length - 1; i++) {
+
+            for (int j = 0; j < nums.length - i - 1; j++) {
+
+                if (nums[j] > nums[j + 1]) {
+
+                    int temp = nums[j];
+                    nums[j] = nums[j + 1];
+                    nums[j + 1] = temp;
+                }
+            }
+        }
+
+        // Step 2: Three Sum using Two Pointers
+        for (int i = 0; i < nums.length - 2; i++) {
+
+            if (i > 0 && nums[i] == nums[i - 1]) {
+                continue;
+            }
+
+            int left = i + 1;
+            int right = nums.length - 1;
+
+            while (left < right) {
+
+                int sum = nums[i] + nums[left] + nums[right];
+
+                if (sum == 0) {
+
+                    System.out.println(
+                            nums[i] + " " +
+                                    nums[left] + " " +
+                                    nums[right]
+                    );
+
+                    left++;
+                    right--;
+
+                    while (left < right &&
+                            nums[left] == nums[left - 1]) {
+                        left++;
+                    }
+
+                    while (left < right &&
+                            nums[right] == nums[right + 1]) {
+                        right--;
+                    }
+                }
+                else if (sum < 0) {
+                    left++;
+                }
+                else {
+                    right--;
+                }
+            }
+        }
+    }
     public static void main(String[] args){
     Arrays arrays = new Arrays(3,5);
 
@@ -686,5 +880,25 @@ public void productofArrayExceptSelf(){
         System.out.println();
         System.out.println("Product of Array Except Self");
         arrays.productofArrayExceptSelf();
+
+        System.out.println();
+        System.out.println("Sliding Window Technique:");
+        System.out.println("Maximum Average Subarray Using Sliding Window");
+        arrays.maximumAverageSubarrayUsingSlidingWindow(4);
+        System.out.println();
+        System.out.println("MaximumSumofSubarrayofLengthatLeast1_KadanesAlgorithm");
+        arrays.maximumSumofSubarrayofLengthatLeast1_KadanesAlgorithm();
+        System.out.println();
+        System.out.println("findtheEquilibriumIndexPrefixSum");
+        arrays.findtheEquilibriumIndexPrefixSum();
+        System.out.println();
+        System.out.println("findtheFirstOccurrenceofTargetUsingBinarySearch");
+        arrays.findtheFirstOccurrenceofTargetUsingBinarySearch(4);
+        System.out.println();
+        System.out.println("productofArrayExceptSelfTry");
+        arrays.productofArrayExceptSelfTry();
+        System.out.println();
+        System.out.println("Three Sums : ");
+        arrays.threeSum();
     }
 }
